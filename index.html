@@ -756,9 +756,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="note">100% discreet • No obligation • Instant response</p>
     </div>
   </div>
+<script>
+  // Yahan apna message likhein
+  const waMessage = "Hello Truescope Investigation, I would like a free confidential consultation.";
 
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest('a[href*="wa.me/"]');
+    if (!link) return;
+
+    const base = link.href.split("?")[0];
+    link.href = base + "?text=" + encodeURIComponent(waMessage);
+  }, true);
+</script>
   <script>
-      const waMessage = "Hello Truescope Investigation, I would like a free confidential consultation.";
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));

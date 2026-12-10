@@ -38,7 +38,19 @@ footer{background:#060910;padding:40px 0 25px;text-align:center;color:var(--mute
 <footer><div class="container"><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div><p>© 2026 Truescope Investigation. All rights reserved.</p></div></footer>
 <div class="float-btns"><a href="https://wa.me/918875983270" class="float-btn float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.7A9 9 0 1 1 21 11.5Z"/><path d="M7 9h10M7 13h7"/></svg></a></div>
 <script>
-    const waMessage = "Hello Truescope Investigation, I would like a free confidential consultation.";
+  // Yahan apna message likhein
+  const waMessage = "Hello Truescope Investigation, I would like a free confidential consultation.";
+
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest('a[href*="wa.me/"]');
+    if (!link) return;
+
+    const base = link.href.split("?")[0];
+    link.href = base + "?text=" + encodeURIComponent(waMessage);
+  }, true);
+</script>
+    <script>
+  
   document.getElementById('menuToggle').addEventListener('click',function(){const open=document.getElementById('navLinks').classList.toggle('open');this.setAttribute('aria-expanded',String(open));});</script>
 
 </body></html>
